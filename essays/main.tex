@@ -1,0 +1,192 @@
+\documentclass[british]{mscs-project}
+
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{calc}
+\usepackage{quiver}
+\usepackage{ebproof}
+\usepackage{placeins}
+\usepackage{listings,newtxtt}
+\usetikzlibrary{shapes,arrows}
+
+%% Cleveref should be the last package loaded, unless you know what you are doing.
+\usepackage{cleveref}
+
+%% Define theorems after cleverref has been loeded to get the right referencing
+\usepackage{thmstyle}
+\input{macros}
+
+
+\ExecuteBibliographyOptions{sorting=nyt, maxnames=99}
+\addbibresource{main.bib}
+
+% Please enter your information here
+\addAuthor{Jenny Vermeltfoort}{s3787494}
+\setProjectTopic{Mathematical Structures for Computer Science}
+\setCourseYear{26-27}
+\setChapterPart{I}
+\setProjectUrl{}
+
+
+\begin{document}
+
+\makeMSCSTitle{}
+
+
+\section{Abstract spaces}
+In this section we describe abstract \textbf{spaces} that have some \textbf{structure} appended to
+them. This notion of abstraction is the
+generalization of mathematical concepts which bring forth properties that allow us to
+reason and produce theorems.
+
+\begin{definition}
+    An \textbf{inner product space}, denoted $(V, \innerp{\cdot, \cdot})$, is a vector space
+    endowed with a \textbf{inner product}. The inner product satisfies the following
+    properties:
+    \begin{itemize}
+        \item for every $x \in V$, $\innerp{x,x} = 0$ iff $x = 0$ and $0 < \innerp{x,x}$
+            otherwise. (positive-definiteness)
+        \item for every $x,y \in V$ and $a,b \in \Field$, $\innerp{ax + by, z} = a
+            \innerp{x,z} + b \innerp{y,z}$. (linearity)
+        \item for every $x,y \in V$, $\innerp{x,y} = \innerp{y,x}$ (symmetry)
+    \end{itemize}
+    \begin{remark}
+        The inner product represents the angle between two vectors.  In $d$-dimensional Euclidian space the
+        norm is defined as $\norm{x,y} = x^Ty = \sum_{i=1}^d x_i y_i$. When the inner
+        product of two vectors is equal to zero the two vectors are orthogonal to
+        eachother. Notice that the
+        inner product induces a norm $\norm{x} = \sqrt{\innerp{x,x}}$.
+    \end{remark}
+    \begin{example}
+      A Hilbert space is a generalization of Euclidean space, which is an abstract vector
+        space with an inner product.
+    \end{example}
+\end{definition}
+
+\begin{definition}
+    A \textbf{normed vector space}, denoted $(V, \norm{\cdot})$, is a vector space with the
+    provided structure that is served by the
+    \textbf{norm} $\norm{\cdot}$. A norm has the following properties:
+    \begin{itemize}
+        \item for every $x \in V$, $\norm{x} = 0$ iff $x = 0$ (positive definiteness)
+        \item for every $x \in V$, $0 \leq \norm{x}$ (non-negative)
+        \item for every $x \in V$ and $\lambda \in \Field$, $\norm{\lambda x} = |\lambda|\norm{x}$ (absolute homogeneity)
+        \item for every $x,y,z \in V$, $\norm{x + z} \leq \norm{x + y} + \norm{y + x}$ (triangle inequality)
+    \end{itemize}
+    \begin{remark}
+        The norm in a $d$ dimensional Euclidian space is usually denoted and defined as $\norm{x}_d =
+        \sqrt{\sum_{i=0}^d x_i^2}$. This is also sometimes called the \textbf{quadratic
+        norm}, or \textbf{$L^2$ norm}. Notice that the norm generally represents the
+        notion of length and can induce a metric for a metric space; here seen as the distance between two points.
+    \end{remark}
+\end{definition}
+
+\section{Differentiablity}
+\begin{definition}
+    A function $f \from U \to V$ is \textbf{continuous} if the image of $f$ is open for
+    the open set $U$.
+    \begin{remark}
+        In a metric space $f \from U \to V$ is continuous if for all $\epsilon > 0$ there exists a
+        $\delta > 0$ s.t. $d_U(u_1,u_2) < \epsilon \implies d_V(f(u_1), f(u_2)) <
+        \delta$. Let $v \in V$ be open and $u \in f^{\leftarrow}(v)$, then there exists
+        a $\epsilon > 0$ for which the $B_\epsilon(f(u)) \subset V$ then $B_\delta(u) \subseteq
+        f^{\leftarrow}(v)$
+    \end{remark}
+\end{definition}
+
+\section{Topology}
+\begin{definition}
+    A path in $(X, \tau)$ is a continuous map $[0,1] \to X$, with $[0,1] \subseteq \Reals$.
+    With $x,y \in X$ and $\gamma: [0,1] \to X$, we say that these elements are \textbf{ connected} if $\gamma(0) = x$ and
+    $\gamma(1) = y$. The space $(X, \tau)$ is \textbf{path connected} if for any $x,y \in
+    X$, $x$ and $y$ are connected.
+\begin{example}
+    We know that a set $X$ is convex if the line drawn by the convex combination between
+    two points is inside the set: $f(x,y) = sx + (1-s)y \in X$ for all $s \in [0,1]$ and $x,y \in
+    X$. We write: $f(x,y)(s) = \gamma(s) = sx +
+    (1-s)y$, this is continuous with $\gamma(0) = y$ and $\gamma(1) = x$, thus every $x$ and $y$
+    are path connected; a convex set is path connected.
+\end{example}
+\begin{example}
+    Let $(X, \tau)$ be path connected and $f \from X \to Y$ be continuous. Since $(X, \tau)$ is path connected we have a
+    continuous function $\gamma \from [0,1] \to X$ and $\gamma(0) = x, \gamma(1) = y$ for
+    all $x,y \in X$. Then $(f \circ \gamma)(0) = f(x), (f \circ \gamma)(1) = f(y)$.
+    The composition is continuous thus there is a path connecting $f(x)$ and $f(y)$ for
+    all $x,y \in X$, thus the image of $f$ under $X$ is path connected.
+\end{example}
+\end{definition}
+
+\begin{definition}
+    A \textbf{open cover} of a set $U$ is the union of open sets $U_i$ that cover $U$,
+    $U \subseteq \cup^\infty_{i=0} U_i$. We say that a set $U$ is \textbf{compact} if every open cover
+    has a finite subcover, $U \subseteq \cup^N_{i=0} U_i \subset
+    \cup^\infty_{i=0} U_i$.
+    \begin{example}
+        Let $U = (0, 1)$, then the set $U_x = (x/2,1)$ covers $U$ since every $x \in U$
+        is in $U_x$. This set is not compact since $\cup_{x \in U} U_x$ is not finite.
+    \end{example}
+\end{definition}
+
+\begin{definition}
+    A topological space $\tau$ is \textbf{second countable} if its basis is finite.
+    Specifically, if there exists a countable collection $\mathcal{U} = \{ U_i
+    \}^N_{i=0}$ of open subsets in $\tau$ such that any $x \in U \subseteq \tau$ is in
+    $\mathcal{U}$.
+    \begin{example}
+        We show that $\Reals$ is second countable. We form the basis $\mathcal{B} = \{ (p, q) : p,q \in
+        \Q, p < q \}$. This is countable since $\Q$ is countable thus the cartesian
+        product is also countable. To show that this forms a basis for $\Reals$ we take $x
+        \in \Reals$ and take an $\epsilon > 0$ s.t. $x - \epsilon < p < x < q < x + \epsilon$. 
+        This $\epsilon$ certainly exists, thus $x \in (p, q) \in \mathcal{B}$.
+        We call $\Q$ \textbf{dense} in $\Reals$.
+    \end{example}
+\end{definition}
+
+\section{Manifolds}
+\begin{definition}
+    Let $M$ and $N$ be differentiable manifolds, then $f: M \to N$ is a
+    \textbf{diffeomorphism} if $f$ is a bijection and its inverse is differentiable. We
+    write $M \simeq N$ if $M$ and $N$ are diffeomorphic to eachother.
+\end{definition}
+
+
+\begin{definition}
+    Let \textbf{Cart} be the category with objects $U \subseteq \Reals^n$ open sets and
+    with smooth maps $U \overset{f}{\to} V$ as morphisms.
+\end{definition}
+
+
+Let $(M,\mathcal{A})$ be a smooth manifold, then we construct a vector space $V \subseteq
+\Reals$ whose underlying set is $(C^\infty (M, \Reals), +, \cdot)$, with $+$ the pointwise
+addition, and $\cdot$ pointwise scalar multiplication $(\lambda f)(p) = \lambda f(p)$.
+\begin{definition}
+    Let $\gamma: \Reals \to M$ be a smooth curve, through a point $p \in M$. Notice we may
+    arrange for $p = \gamma(0)$. Then the \textbf{directional derivative operator} at $p$
+    along the curve $\gamma$ is the linear map $X_{\gamma,p} \from C^\infty \to \Reals$,
+    defined as $f \mapsto (f \circ \gamma)'(0)$. We denote
+    $X_{\gamma,p}$ as the \textbf{tanget vector} to the curve $\gamma$ at point $p \in M$.
+    \begin{remark}
+        See that the tangent vector are operators that act on smooth functions. When talking
+        about tangent vectors we no longer talk about the notion of a directional
+        derivative. Direction and derivation here are not
+        seperate constructs, but are one singular unit.
+    \end{remark}
+    \begin{remark}
+        A intuition for $X_{\gamma,p}$ is that its the velocity of the curve $\gamma$ at
+        point $p$. Consider the curve $\delta(\lambda) = \gamma(2\lambda)$, then
+        $X_{\delta,p} f = (f \circ \delta)'(0) = 2 (f \circ \gamma)'(0) = 2 X_{\gamma,
+        p}$. $\gamma$ runs through the points of $\delta$ twice as fast, therefore it
+        would make sense that the velocity, the derivative, scales by 2.
+    \end{remark}
+\end{definition}
+
+\printbibliography{}
+
+\appendix
+
+
+
+\end{document}
+
+
+

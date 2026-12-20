@@ -1,0 +1,4 @@
+PWD /home/jenny/School/2026-2027/ms/essays
+INPUT /etc/texmf/web2c/texmf.cnf
+INPUT /usr/share/texmf/web2c/texmf.cnf
+INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
